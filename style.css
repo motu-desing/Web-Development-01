@@ -1,0 +1,691 @@
+/* ========================================
+   GLOBAL STYLES
+   ======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a, #1e293b, #2563eb, #06b6d4);
+    background-size: 300% 300%;
+    animation: bgMove 12s infinite ease;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ----- Navigation ----- */
+.navbar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 60px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    z-index: 100;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: #00e5ff;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: white;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 35px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 30px;
+    transition: 0.4s;
+    cursor: pointer;
+}
+
+.nav-links a:hover {
+    background: #00e5ff;
+    color: #111827;
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px #00e5ff;
+}
+
+/* ----- Main Container ----- */
+.container {
+    width: 85%;
+    max-width: 950px;
+    margin: 60px auto;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.8s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container h2 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.container h2 span {
+    color: #00e5ff;
+}
+
+.subtitle {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 20px;
+}
+
+.intro {
+    font-size: 20px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* ----- Feature Icons ----- */
+.feature-icons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.feature-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.feature-item:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.feature-item span {
+    font-size: 30px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* ----- Image ----- */
+img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    margin: 20px 0 35px;
+    transition: transform 0.3s;
+}
+
+img:hover {
+    transform: scale(1.02);
+}
+
+/* ----- Form ----- */
+.form-wrapper {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 15px;
+    margin-top: 10px;
+    position: relative;
+}
+
+.form-wrapper h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+input {
+    width: 320px;
+    padding: 14px 20px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    font-size: 17px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    transition: 0.3s;
+    max-width: 100%;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+input:focus {
+    border-color: #00e5ff;
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+}
+
+input.error {
+    border-color: #ff4444;
+    animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+button {
+    padding: 14px 35px;
+    border: none;
+    background: linear-gradient(135deg, #00c853, #00e676);
+    color: white;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(0, 200, 83, 0.4);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* ========================================
+   SUCCESS MESSAGE STYLES
+   ======================================== */
+
+.success-content {
+    background: linear-gradient(135deg, #ffffff, #f0fdf4);
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    border: 3px solid #28a745;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Decorative circles */
+.success-content::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 150px;
+    height: 150px;
+    background: rgba(40, 167, 69, 0.05);
+    border-radius: 50%;
+}
+
+.success-content::after {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    left: -50px;
+    width: 150px;
+    height: 150px;
+    background: rgba(0, 229, 255, 0.05);
+    border-radius: 50%;
+}
+
+.success-icon {
+    font-size: 70px;
+    display: block;
+    animation: bounce 1s ease infinite;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.success-content h2 {
+    color: #28a745;
+    font-size: 38px;
+    margin: 10px 0;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 10px rgba(40, 167, 69, 0.2);
+}
+
+.success-content p {
+    color: #333;
+    font-size: 20px;
+    margin: 10px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.success-content p strong {
+    color: #28a745;
+    font-weight: 700;
+}
+
+.user-display {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    padding: 12px 25px;
+    border-radius: 12px;
+    display: inline-block;
+    margin: 10px 0 20px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #1b5e20;
+    position: relative;
+    z-index: 1;
+}
+
+.btn-reset {
+    padding: 12px 30px;
+    border: 2px solid #28a745;
+    background: transparent;
+    color: #28a745;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+    z-index: 1;
+}
+
+.btn-reset:hover {
+    background: #28a745;
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(40, 167, 69, 0.3);
+}
+
+/* ========================================
+   CONTACT SECTION STYLES
+   ======================================== */
+
+.contact-wrapper {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 15px;
+    margin-top: 10px;
+    position: relative;
+    animation: fadeInUp 0.8s ease;
+}
+
+.contact-wrapper h2 {
+    color: white;
+    margin-bottom: 30px;
+}
+
+.contact-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.email-display {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #f8f9fa;
+    padding: 15px 25px;
+    border-radius: 12px;
+    width: 100%;
+    justify-content: center;
+    border: 2px solid #e9ecef;
+}
+
+.email-icon {
+    font-size: 28px;
+}
+
+.email-address {
+    font-size: 20px;
+    color: #333;
+    font-weight: 600;
+    word-break: break-all;
+}
+
+.copy-btn {
+    padding: 12px 30px;
+    border: none;
+    background: linear-gradient(135deg, #007BFF, #0056b3);
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    width: 100%;
+}
+
+.copy-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(0, 123, 255, 0.4);
+}
+
+.message-btn {
+    padding: 12px 30px;
+    border: none;
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    width: 100%;
+}
+
+.message-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(40, 167, 69, 0.4);
+}
+
+.message-box {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid #e9ecef;
+    animation: fadeInUp 0.5s ease;
+}
+
+.message-box h4 {
+    color: #333;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.message-box textarea {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    resize: vertical;
+    transition: 0.3s;
+    min-height: 100px;
+}
+
+.message-box textarea:focus {
+    border-color: #28a745;
+    outline: none;
+    box-shadow: 0 0 20px rgba(40, 167, 69, 0.1);
+}
+
+.send-btn {
+    padding: 12px 30px;
+    border: none;
+    background: linear-gradient(135deg, #17a2b8, #0dcaf0);
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.send-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(23, 162, 184, 0.4);
+}
+
+.close-contact-btn {
+    padding: 12px 30px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    color: white;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 20px;
+}
+
+.close-contact-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.05);
+}
+
+/* ----- Footer ----- */
+footer {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 15px 20px;
+        gap: 15px;
+    }
+    
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    .nav-links a {
+        font-size: 14px;
+        padding: 8px 14px;
+    }
+    
+    .container {
+        padding: 20px;
+        width: 90%;
+        margin: 30px auto;
+    }
+    
+    .container h2 {
+        font-size: 28px;
+    }
+    
+    .intro {
+        font-size: 17px;
+    }
+
+    .feature-icons {
+        gap: 15px;
+    }
+
+    .feature-item {
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+    
+    .form-group {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    input {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    button {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .form-wrapper {
+        padding: 20px 15px;
+    }
+
+    .success-content {
+        padding: 25px 20px;
+    }
+
+    .success-content h2 {
+        font-size: 28px;
+    }
+
+    .success-content p {
+        font-size: 17px;
+    }
+
+    .success-icon {
+        font-size: 50px;
+    }
+
+    .user-display {
+        font-size: 18px;
+        padding: 10px 20px;
+    }
+
+    .contact-card {
+        padding: 20px;
+    }
+
+    .email-address {
+        font-size: 16px;
+    }
+
+    .email-display {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px;
+    }
+
+    .email-icon {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 22px;
+    }
+    
+    .container h2 {
+        font-size: 22px;
+    }
+    
+    .feature-item {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    .feature-item span {
+        font-size: 22px;
+    }
+
+    .success-content h2 {
+        font-size: 22px;
+    }
+
+    .success-content p {
+        font-size: 15px;
+    }
+
+    .success-icon {
+        font-size: 40px;
+    }
+
+    .user-display {
+        font-size: 16px;
+        padding: 8px 15px;
+    }
+
+    .btn-reset {
+        font-size: 14px;
+        padding: 10px 20px;
+    }
+
+    .contact-card {
+        padding: 15px;
+    }
+
+    .email-address {
+        font-size: 14px;
+    }
+
+    .copy-btn, .message-btn, .send-btn {
+        font-size: 14px;
+        padding: 10px 20px;
+    }
+
+    .message-box textarea {
+        font-size: 14px;
+        padding: 12px;
+    }
+}

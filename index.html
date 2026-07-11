@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeLab - Learn HTML, CSS & JavaScript</title>
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">🚀 Code<span>Lab</span></div>
+        <ul class="nav-links">
+            <li><a href="#about" onclick="showHome()">Home</a></li>
+            <li><a href="#register" onclick="showRegister()">Register</a></li>
+            <li><a href="#about-section" onclick="showAbout()">About</a></li>
+            <li><a href="#contact" onclick="showContact()">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        
+        <!-- HOME SECTION -->
+        <section id="home">
+            <h2>Welcome to <span>CodeLab</span></h2>
+            <p class="subtitle">🌟 Your journey to becoming a web developer starts here</p>
+            
+            <div class="feature-icons">
+                <div class="feature-item">
+                    <span>📚</span>
+                    Learn
+                </div>
+                <div class="feature-item">
+                    <span>💻</span>
+                    Practice
+                </div>
+                <div class="feature-item">
+                    <span>🚀</span>
+                    Build
+                </div>
+                <div class="feature-item">
+                    <span>🏆</span>
+                    Succeed
+                </div>
+            </div>
+
+            <p class="intro">
+                Learn <strong>HTML</strong>, <strong>CSS</strong> and <strong>JavaScript</strong> through simple and interactive web projects.
+                Register below to explore more and start your coding journey!
+            </p>
+
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600"
+                 alt="Programming Image">
+        </section>
+
+        <!-- REGISTER SECTION -->
+        <section id="register">
+            <div class="form-wrapper">
+                <h3>📝 Register Now</h3>
+                <p style="margin-bottom: 20px; opacity: 0.8;">Join our community and start learning today!</p>
+                
+                <!-- FORM -->
+                <form id="myForm" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Enter Your Full Name"
+                            required>
+                        <button type="submit" id="registerBtn">Register ✨</button>
+                    </div>
+                </form>
+
+                <!-- SUCCESS MESSAGE - HIDDEN BY DEFAULT -->
+                <div id="successMessage" style="display: none; margin-top: 30px;">
+                    <div class="success-content">
+                        <div class="success-icon">🎉</div>
+                        <h2>CONGRATULATIONS!</h2>
+                        <p>You have successfully <strong>REGISTERED</strong> 🎊</p>
+                        <p id="userDisplay" class="user-display"></p>
+                        <button class="btn-reset" onclick="resetForm()">Register Another User</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION - HIDDEN BY DEFAULT -->
+        <section id="about-section" style="display: none;">
+            <div class="about-wrapper">
+                <h2>👤 About Me</h2>
+                <div class="about-card">
+                    <div class="profile-image">👨‍💻</div>
+                    <h3 class="profile-name">VENKAT SADHU</h3>
+                    <div class="profile-details">
+                        <div class="detail-item">
+                            <span class="detail-icon">📱</span>
+                            <span class="detail-text">Mobile: 7816004107</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">📧</span>
+                            <span class="detail-text">venkysadhu.8@gmail.com</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">💼</span>
+                            <span class="detail-text">Web Developer</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">📍</span>
+                            <span class="detail-text">India</span>
+                        </div>
+                    </div>
+                    <div class="about-buttons">
+                        <button class="call-btn" onclick="makeCall()">
+                            📞 Call Now
+                        </button>
+                        <button class="email-about-btn" onclick="openEmail()">
+                            ✉️ Send Email
+                        </button>
+                    </div>
+                    <p class="about-bio">
+                        Passionate web developer dedicated to creating amazing digital experiences. 
+                        Always learning and exploring new technologies.
+                    </p>
+                </div>
+                <button class="close-about-btn" onclick="hideAbout()">✕ Close</button>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION - HIDDEN BY DEFAULT -->
+        <section id="contact" style="display: none;">
+            <div class="contact-wrapper">
+                <h2>📧 Contact Us</h2>
+                <div class="contact-card">
+                    <div class="contact-info">
+                        <div class="email-display">
+                            <span class="email-icon">✉️</span>
+                            <span class="email-address">venkysadhu.8@gmail.com</span>
+                        </div>
+                        <button class="copy-btn" onclick="copyEmail()">
+                            📋 Copy Email
+                        </button>
+                        <button class="message-btn" onclick="showMessageBox()">
+                            💬 Send Message
+                        </button>
+                    </div>
+                    <div class="message-box" id="messageBox" style="display: none;">
+                        <h4>Send a Message</h4>
+                        <textarea id="messageInput" placeholder="Type your message here..." rows="4"></textarea>
+                        <button class="send-btn" onclick="sendMessage()">
+                            📤 Send Message
+                        </button>
+                    </div>
+                </div>
+                <button class="close-contact-btn" onclick="hideContact()">✕ Close</button>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2026 CodeLab. All rights reserved. Made with ❤️</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // ============================================
+        // NAVIGATION FUNCTIONS
+        // ============================================
+        
+        function showHome() {
+            console.log('🏠 Showing Home section...');
+            document.getElementById('home').style.display = 'block';
+            document.getElementById('register').style.display = 'block';
+            document.getElementById('about-section').style.display = 'none';
+            document.getElementById('contact').style.display = 'none';
+            
+            // Hide success message if visible
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('myForm').style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function showRegister() {
+            console.log('📝 Showing Register section...');
+            document.getElementById('home').style.display = 'block';
+            document.getElementById('register').style.display = 'block';
+            document.getElementById('about-section').style.display = 'none';
+            document.getElementById('contact').style.display = 'none';
+            
+            // Scroll to register
+            document.getElementById('register').scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'center' 
+            });
+        }
+        
+        // ============================================
+        // REGISTRATION FUNCTIONS
+        // ============================================
+        
+        function handleRegister(event) {
+            event.preventDefault();
+            console.log('🔴 Register button clicked!');
+            
+            var name = document.getElementById('name').value.trim();
+            
+            if (name === '') {
+                alert('⚠️ Please enter your name.');
+                document.getElementById('name').classList.add('error');
+                setTimeout(function() {
+                    document.getElementById('name').classList.remove('error');
+                }, 1000);
+                return;
+            }
+            
+            console.log('✅ Showing success message for: ' + name);
+            document.getElementById('userDisplay').textContent = '👋 Welcome, ' + name + '!';
+            document.getElementById('successMessage').style.display = 'block';
+            document.getElementById('myForm').style.display = 'none';
+            
+            setTimeout(function() {
+                document.getElementById('successMessage').scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'center' 
+                });
+            }, 200);
+            
+            localStorage.setItem('username', name);
+            console.log('✅ Success message is now VISIBLE!');
+        }
+        
+        function resetForm() {
+            console.log('🔄 Resetting form...');
+            document.getElementById('name').value = '';
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('myForm').style.display = 'block';
+            document.getElementById('name').classList.remove('error');
+            document.getElementById('name').focus();
+            console.log('✅ Form reset complete');
+        }
+        
+        // ============================================
+        // ABOUT FUNCTIONS
+        // ============================================
+        
+        function showAbout() {
+            console.log('👤 About link clicked!');
+            
+            // Hide other sections
+            document.getElementById('home').style.display = 'none';
+            document.getElementById('register').style.display = 'none';
+            document.getElementById('contact').style.display = 'none';
+            
+            // Show about section
+            var aboutSection = document.getElementById('about-section');
+            aboutSection.style.display = 'block';
+            
+            // Scroll to about section
+            setTimeout(function() {
+                aboutSection.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'center' 
+                });
+            }, 200);
+            
+            console.log('✅ About section displayed!');
+        }
+        
+        function hideAbout() {
+            console.log('❌ Closing about section...');
+            document.getElementById('about-section').style.display = 'none';
+            document.getElementById('home').style.display = 'block';
+            document.getElementById('register').style.display = 'block';
+            console.log('✅ About section closed!');
+        }
+        
+        function makeCall() {
+            var phoneNumber = '7816004107';
+            console.log('📞 Making call to: ' + phoneNumber);
+            
+            // Check if on mobile
+            var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            
+            if (isMobile) {
+                window.location.href = 'tel:+91' + phoneNumber;
+                console.log('📞 Calling on mobile...');
+            } else {
+                // Show message on desktop
+                if (confirm('📞 Call VENKAT SADHU at +91 ' + phoneNumber + '?\n\nClick OK to call (if on mobile) or Cancel to copy number.')) {
+                    window.location.href = 'tel:+91' + phoneNumber;
+                } else {
+                    // Copy number to clipboard
+                    navigator.clipboard.writeText(phoneNumber).then(function() {
+                        alert('📱 Phone number copied to clipboard!\n📞 ' + phoneNumber);
+                        console.log('✅ Phone number copied: ' + phoneNumber);
+                    }).catch(function() {
+                        alert('📞 Phone number: ' + phoneNumber);
+                    });
+                }
+            }
+        }
+        
+        function openEmail() {
+            var email = 'venkysadhu.8@gmail.com';
+            var subject = 'Message from CodeLab Website';
+            var body = 'Hello VENKAT SADHU,\n\nI would like to get in touch with you.\n\nRegards,\n[Your Name]';
+            
+            window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+            console.log('📧 Opening email client for: ' + email);
+        }
+        
+        // ============================================
+        // CONTACT FUNCTIONS
+        // ============================================
+        
+        function showContact() {
+            console.log('📧 Contact link clicked!');
+            
+            // Hide other sections
+            document.getElementById('home').style.display = 'none';
+            document.getElementById('register').style.display = 'none';
+            document.getElementById('about-section').style.display = 'none';
+            
+            // Show contact section
+            var contactSection = document.getElementById('contact');
+            contactSection.style.display = 'block';
+            
+            // Scroll to contact section
+            setTimeout(function() {
+                contactSection.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'center' 
+                });
+            }, 200);
+            
+            console.log('✅ Contact section displayed!');
+        }
+        
+        function hideContact() {
+            console.log('❌ Closing contact section...');
+            document.getElementById('contact').style.display = 'none';
+            document.getElementById('home').style.display = 'block';
+            document.getElementById('register').style.display = 'block';
+            document.getElementById('messageBox').style.display = 'none';
+            console.log('✅ Contact section closed!');
+        }
+        
+        function copyEmail() {
+            var email = 'venkysadhu.8@gmail.com';
+            navigator.clipboard.writeText(email).then(function() {
+                alert('✅ Email copied to clipboard!\n📧 ' + email);
+                console.log('✅ Email copied: ' + email);
+            }).catch(function() {
+                var tempInput = document.createElement('input');
+                tempInput.value = email;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                alert('✅ Email copied to clipboard!\n📧 ' + email);
+                console.log('✅ Email copied (fallback): ' + email);
+            });
+        }
+        
+        function showMessageBox() {
+            var messageBox = document.getElementById('messageBox');
+            if (messageBox.style.display === 'none' || messageBox.style.display === '') {
+                messageBox.style.display = 'block';
+                document.getElementById('messageInput').focus();
+                console.log('💬 Message box opened');
+            } else {
+                messageBox.style.display = 'none';
+                console.log('💬 Message box closed');
+            }
+        }
+        
+        function sendMessage() {
+            var message = document.getElementById('messageInput').value.trim();
+            
+            if (message === '') {
+                alert('⚠️ Please type a message before sending.');
+                document.getElementById('messageInput').focus();
+                return;
+            }
+            
+            var email = 'venkysadhu.8@gmail.com';
+            var subject = 'Message from CodeLab Website';
+            var body = 'Hello,\n\n' + message + '\n\nRegards,\n[Your Name]';
+            
+            window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+            
+            console.log('📤 Message sent to: ' + email);
+            alert('✅ Your message has been opened in your email client!\n\nPlease click send to complete.');
+            
+            document.getElementById('messageInput').value = '';
+            document.getElementById('messageBox').style.display = 'none';
+        }
+        
+        // ============================================
+        // EVENT LISTENERS
+        // ============================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Remove error class when typing
+            document.getElementById('name').addEventListener('input', function() {
+                if (this.classList.contains('error')) {
+                    this.classList.remove('error');
+                }
+            });
+            
+            console.log('✅ Page loaded successfully!');
+            console.log('ℹ️ Click "About" to see VENKAT SADHU profile');
+            console.log('ℹ️ Click "Contact" to see email and send message');
+        });
+    </script>
+
+</body>
+</html>
